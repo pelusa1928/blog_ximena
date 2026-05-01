@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PELICULAS Y SERIES</title>
+<style>
+    /* --- VARIABLES Y ESTILOS BASE (Mismos de tu blog) --- */
+    :root {
+        --verde-claro: #9ac273;
+        --verde-oscuro: #5a6b32;
+        --rojo: #c44f4f;
+        --crema: #fdf5df;
+        --blanco: #ffffff;
+        --marron-texto: #5a4b38;
+    }
+
+    body {
+        background-color: #e5e5e5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+        color: var(--marron-texto);
+    }
+
+    .browser-window {
+        background-color: var(--crema);
+        width: 100%;
+        max-width: 800px;
+        border-radius: 15px;
+        border: 3px solid var(--verde-oscuro);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        overflow: hidden;
+    }
+
+    /* --- CABECERA --- */
+    .header-top {
+        background-color: var(--verde-claro);
+        background-image: radial-gradient(var(--blanco) 20%, transparent 20%);
+        background-size: 15px 15px;
+        padding: 10px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 3px solid var(--verde-oscuro);
+    }
+
+    .window-title {
+        color: white;
+        font-weight: bold;
+        text-shadow: 1px 1px 0 var(--verde-oscuro);
+    }
+
+    .window-controls span {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background-color: var(--crema);
+        border: 2px solid var(--verde-oscuro);
+        border-radius: 5px;
+        margin-left: 5px;
+    }
+
+    .header-bottom {
+        background: repeating-linear-gradient(
+            45deg,
+            #d66767,
+            #d66767 10px,
+            var(--rojo) 10px,
+            var(--rojo) 20px
+        );
+        padding: 10px;
+        display: flex;
+        gap: 10px;
+        border-bottom: 2px dashed var(--rojo);
+    }
+
+    .url-bar {
+        background-color: var(--crema);
+        border: 2px solid var(--verde-oscuro);
+        border-radius: 20px;
+        padding: 5px 15px;
+        flex-grow: 1;
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+
+    /* --- PESTAÑAS ENLACES --- */
+    .tabs {
+        display: flex;
+        gap: 10px;
+        padding: 10px 20px 0;
+        background-color: #f3e8c9;
+        border-bottom: 2px dashed var(--verde-oscuro);
+    }
+
+    .tab {
+        background-color: var(--blanco);
+        border: 2px solid var(--verde-oscuro);
+        border-bottom: none;
+        padding: 5px 20px;
+        border-radius: 10px 10px 0 0;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    .tab:hover { background-color: #f9f9f9; }
+
+    .tab.active {
+        background-color: var(--crema);
+        cursor: default;
+    }
+
+    .tab-close { color: #aaa; font-size: 12px; cursor: pointer; }
+
+    /* --- CONTENIDO PRINCIPAL --- */
+    .main-content { 
+        padding: 20px; 
+        display: flex;
+        flex-direction: column;
+        gap: 25px; /* Separación entre las secciones roja, azul y verde */
+    }
+
+    /* --- NUEVOS ESTILOS PARA LA PÁGINA DE MÚSICA --- */
+    
+    /* Zona Roja: Texto Introductorio */
+    .music-intro {
+        font-size: 15px;
+        line-height: 1.5;
+        text-align: justify;
+    }
+
+    /* Zonas Azul y Verde: Contenedor de galerías */
+    .gallery-section {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    /* Encabezados de las galerías */
+    .section-badge {
+        background-color: var(--verde-claro);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 10px;
+        font-weight: bold;
+        display: inline-block;
+        align-self: flex-start; /* Para que la caja solo ocupe el espacio del texto */
+    }
+
+/* Fila de 5 elementos */
+    .image-row {
+        display: flex;
+        gap: 15px;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    /* Contenedor individual (Foto + Texto) */
+    .gallery-item {
+        flex: 1; /* Hace que las 5 columnas midan exactamente lo mismo */
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centra el texto con la foto */
+        gap: 8px; /* Espacio entre el marco y el texto */
+    }
+
+    /* Marco de la imagen */
+    .music-frame {
+        width: 100%;
+        aspect-ratio: 2 / 3; /* Cuadrado perfecto */
+        background-color: var(--blanco);
+        border: 2px solid var(--rojo);
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .music-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Estilo del texto del nombre/artista */
+    .item-caption {
+        font-size: 13px;
+        font-weight: bold;
+        text-align: center;
+        line-height: 1.2;
+        color: var(--marron-texto);
+    }
+
+    /* --- PIE DE PÁGINA --- */
+    .footer {
+        background-color: var(--rojo);
+        background-image: radial-gradient(var(--blanco) 20%, transparent 20%);
+        background-size: 15px 15px;
+        height: 30px;
+        border-top: 3px solid var(--verde-oscuro);
+    }
+</style>
+</head>
+<body>
+
+<div class="browser-window">
+    
+    <!-- Header del Navegador -->
+    <div class="header-top">
+        <div class="window-title"></div>
+        <div class="window-controls">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+    <div class="header-bottom">
+        <div style="font-weight: bold; font-size: 20px;">← → ↻</div>
+        <div class="url-bar">PELICULAS Y SERIES 🔍</div>
+    </div>
+
+    <!-- PESTAÑAS (Música es la pestaña activa) -->
+    <div class="tabs">
+        <a href="blog_ximena.html" class="tab">sobre mi... <span class="tab-close">X</span></a>
+        <a href="musica.html" class="tab">musica <span class="tab-close">X</span></a>
+        <a href="libros.html" class="tab">libros <span class="tab-close">X</span></a>
+        <a href="peliculas.html" class="tab active">peliculas y series <span class="tab-close">X</span></a>
+        <a href="otros.html" class="tab">otros <span class="tab-close">X</span></a>
+        <a href="profesional.html" class="tab">profesional <span class="tab-close">X</span></a>
+    </div>
+
+    <div class="main-content">
+        
+        <!-- ZONA ROJA: Texto Introductorio -->
+        <div class="music-intro">
+            La musica es parte fundamental de mi vida. Me encanta descubrir nuevos artistas y géneros, y siempre tengo una playlist para cada estado de ánimo. En esta sección, compartiré mis artistas y álbumes favoritos.
+        </div>
+
+        <!-- ZONA AZUL: Artistas -->
+        <div class="gallery-section">
+            <div class="section-badge">Mis series favoritas</div>
+            <div class="image-row">
+                
+                <div class="gallery-item">
+                    <div class="music-frame"><img src="/PROYECTO4_PAGINA/peliculas_img/modernfamily.jpg" alt="Modern Family"></div>
+                    <div class="item-caption">Modern Family</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="music-frame"><img src="/PROYECTO4_PAGINA/peliculas_img/queensgambit.jpg" alt="Queens Gambit"></div>
+                    <div class="item-caption">Queens Gambit</div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="music-frame"><img src="/PROYECTO4_PAGINA/peliculas_img/thebear.jpg" alt="The Bear"></div>
+                    <div class="item-caption">The Bear</div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="music-frame"><img src="/PROYECTO4_PAGINA/peliculas_img/theoffice.jpg" alt="The Office"></div>
+                    <div class="item-caption">The Office</div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="music-frame"><img src="/PROYECTO4_PAGINA/peliculas_img/onceuponatime.jpg" alt="Once Upon a Time"></div>
+                    <div class="item-caption">Once Upon a Time</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ZONA VERDE: Albums -->
+        <div class="gallery-section">
+            <div class="section-badge">Mis peliculas favoritas</div>
+            <div class="image-row">
+                
+                <div class="gallery-item">
+                    <div class="music-frame"><img src="/PROYECTO4_PAGINA/peliculas_img/harrypotter.jpg" alt="Harry Potter"></div>
+                    <div class="item-caption">Harry Potter</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="music-frame"><img src="/PROYECTO4_PAGINA/peliculas_img/lastnightinsoho.jpg" alt="Last Night in Soho"></div>
+                    <div class="item-caption">Last Night in Soho</div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="music-frame"><img src="/PROYECTO4_PAGINA/peliculas_img/perfectdays.jpg" alt="Perfect Days"></div>
+                    <div class="item-caption">Perfect Days</div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="music-frame"><img src="/PROYECTO4_PAGINA/peliculas_img/yesman.jpg" alt="Yes Man"></div>
+                    <div class="item-caption">Sí señor</div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="music-frame"><img src="/PROYECTO4_PAGINA/peliculas_img/yoantesdeti.jpg" alt="Yo Antes de Ti"></div>
+                    <div class="item-caption">Yo Antes de Ti</div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Pie de página de lunares rojos -->
+    <div class="footer"></div>
+
+</div>
+
+</body>
+</html>

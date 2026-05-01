@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOG XIMENA</title>
+<style>
+    /* Variables de colores */
+    :root {
+        --verde-claro: #9ac273;
+        --verde-oscuro: #5a6b32;
+        --rojo: #c44f4f;
+        --crema: #fdf5df;
+        --blanco: #ffffff;
+        --marron-texto: #5a4b38;
+    }
+
+    body {
+        background-color: #e5e5e5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+        color: var(--marron-texto);
+    }
+
+    /* Contenedor principal */
+    .browser-window {
+        background-color: var(--crema);
+        width: 100%;
+        max-width: 800px;
+        border-radius: 15px;
+        border: 3px solid var(--verde-oscuro);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        overflow: hidden;
+    }
+
+    /* --- CABECERA --- */
+    .header-top {
+        background-color: var(--verde-claro);
+        background-image: radial-gradient(var(--blanco) 20%, transparent 20%);
+        background-size: 15px 15px;
+        padding: 10px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 3px solid var(--verde-oscuro);
+    }
+
+    .window-title {
+        color: white;
+        font-weight: bold;
+        text-shadow: 1px 1px 0 var(--verde-oscuro);
+    }
+
+    .window-controls span {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background-color: var(--crema);
+        border: 2px solid var(--verde-oscuro);
+        border-radius: 5px;
+        margin-left: 5px;
+    }
+
+    .header-bottom {
+        background: repeating-linear-gradient(
+            45deg,
+            #d66767,
+            #d66767 10px,
+            var(--rojo) 10px,
+            var(--rojo) 20px
+        );
+        padding: 10px;
+        display: flex;
+        gap: 10px;
+        border-bottom: 2px dashed var(--rojo);
+    }
+
+    .url-bar {
+        background-color: var(--crema);
+        border: 2px solid var(--verde-oscuro);
+        border-radius: 20px;
+        padding: 5px 15px;
+        flex-grow: 1;
+        font-size: 14px;
+    }
+
+    /* --- PESTAÑAS (CORREGIDAS PARA SER ENLACES) --- */
+    .tabs {
+        display: flex;
+        gap: 10px;
+        padding: 10px 20px 0;
+        background-color: #f3e8c9;
+        border-bottom: 2px dashed var(--verde-oscuro);
+    }
+
+    .tab {
+        background-color: var(--blanco);
+        border: 2px solid var(--verde-oscuro);
+        border-bottom: none;
+        padding: 5px 20px;
+        border-radius: 10px 10px 0 0;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none; /* Evita el subrayado de los links */
+        color: inherit; /* Mantiene tu color de letra */
+        cursor: pointer;
+    }
+
+    .tab:hover {
+        background-color: #f9f9f9;
+    }
+
+    .tab.active {
+        background-color: var(--crema);
+        cursor: default;
+    }
+
+    .tab-close { color: #aaa; font-size: 12px; cursor: pointer; }
+
+    /* --- CONTENIDO PRINCIPAL --- */
+    .main-content { padding: 20px; }
+
+    /* Sección Superior */
+    .top-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .name-badge {
+        background-color: var(--verde-claro);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-block;
+        margin-bottom: 5px;
+    }
+
+    .info-badge {
+        background-color: var(--rojo);
+        color: white;
+        padding: 2px 8px;
+        border-radius: 5px;
+        font-size: 12px;
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+
+    .bio-text { font-size: 14px; line-height: 1.4; }
+
+    /* Cajas de imagen */
+    .image-box {
+        background-color: #f7ce8f;
+        border: 2px solid var(--rojo);
+        border-radius: 15px;
+        height: 200px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+    
+    .image-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Enlaces derecha */
+    .links-title {
+        background-color: var(--verde-claro);
+        color: white;
+        text-align: center;
+        padding: 5px;
+        border-radius: 10px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .link-list { list-style: none; padding: 0; margin: 0; }
+    .link-list li {
+        margin-bottom: 15px;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* --- SECCIÓN INFERIOR --- */
+    .bottom-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .text-block {
+        margin-bottom: 15px;
+        border-bottom: 1px dashed var(--verde-oscuro);
+        padding-bottom: 10px;
+    }
+
+    .text-block:last-child { border-bottom: none; }
+
+    .title-badge {
+        background-color: var(--verde-claro);
+        color: white;
+        padding: 2px 8px;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    /* --- PIE DE PÁGINA --- */
+    .footer {
+        background-color: var(--rojo);
+        background-image: radial-gradient(var(--blanco) 20%, transparent 20%);
+        background-size: 15px 15px;
+        height: 30px;
+        border-top: 3px solid var(--verde-oscuro);
+    }
+</style>
+</head>
+<body>
+
+<div class="browser-window">
+    
+    <!-- Header del Navegador -->
+    <div class="header-top">
+        <div class="window-title"></div>
+        <div class="window-controls">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+    <div class="header-bottom">
+        <div style="font-weight: bold; font-size: 20px;">← → ↻</div>
+        <div class="url-bar">BLOG XIMENA 🔍</div>
+    </div>
+
+    <!-- PESTAÑAS (Ahora funcionan como enlaces seguros) -->
+    <div class="tabs">
+        <a href="blog_ximena.html" class="tab active">sobre mi... <span class="tab-close">X</span></a>
+        <a href="musica.html" class="tab">musica <span class="tab-close">X</span></a>
+        <a href="libros.html" class="tab">libros <span class="tab-close">X</span></a>
+        <a href="peliculas.html" class="tab">peliculas y series <span class="tab-close">X</span></a>
+        <a href="otros.html" class="tab">otros <span class="tab-close">X</span></a>
+        <a href="profesional.html" class="tab">profesional <span class="tab-close">X</span></a>
+    </div>
+
+    <div class="main-content">
+        
+        <!-- SECCIÓN DE ARRIBA (3 columnas) -->
+        <div class="top-section">
+            <div class="left-col">
+                <div class="name-badge">XIMENA UBALDO 🍎</div>
+                <div class="info-badge">-------------------------------------</div>
+                <div class="bio-text">
+                    <i>Holii. Bienvenidos a mi blog!!</i> 🍉<br><br>
+                    Soy Ximena. Me gusta el helado de limon, jugar ajedrez, resolver sudokus, me dan miedo las alturas y los payasos.
+                    En las siguientes secciones encontraran mas sobre mi, mis gustos y mis cosas favoritas. Espero que les guste!! 🌸 
+                </div>
+            </div>
+
+            <div class="mid-col">
+                <div class="image-box">
+                    <img src="/PROYECTO4_PAGINA/blog_ximena_img/insectos.jpg" alt="Insectos">
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="links-title">Encuentrame aqui!</div>
+                <ul class="link-list">
+                    <li><a href="https://www.goodreads.com/user/show/147284396" style="color: inherit; text-decoration: none;">🐛 Goodreads</a></li>
+                    <li><a href="https://open.spotify.com/playlist/1oe1781RYDPZPRN96w3d0R?si=0dcf60ae31d54a96" style="color: inherit; text-decoration: none;">🍊 Spotify</a></li>
+                    <li><a href="mailto:ximena0fernanda@gmail.com" style="color: inherit; text-decoration: none;">🍓 Correo</a></li>
+                </ul>
+            </div>
+        </div> <!-- ¡OJO! ESTE DIV ES EL QUE CIERRA LA SECCIÓN DE ARRIBA -->
+
+        <!-- SECCIÓN DE ABAJO (2 columnas) -->
+        <div class="bottom-section">
+            <div class="left-col">
+                <div class="image-box">
+                    <img src="/PROYECTO4_PAGINA/blog_ximena_img/acuario.jpg" alt="Paisaje">
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="text-block">
+                    <span class="title-badge">Comida favorita</span> Aunque como de todo, nada le gana a una buena pizza de pepperoni.
+                </div>
+                <div class="text-block">
+                    <span class="title-badge">Frase favorita</span> <b>Know it's for the better - Phoebe Bridgers;</b> Amo la canción y amo el mensaje: todo pasa por algo y, aunque a veces no lo parezca, siempre es para mejor.
+                </div>
+                <div class="text-block">
+                    <span class="title-badge">Dato curioso</span> La creacion de este blog fue impulsada por un loop de 3 horas del tema del videojuego coconut mall.
+                </div>
+            </div>
+        </div> <!-- CIERRE DE SECCIÓN DE ABAJO -->
+
+    </div> <!-- CIERRE DEL MAIN CONTENT -->
+
+    <!-- Pie de página de lunares rojos -->
+    <div class="footer"></div>
+
+</div>
+
+</body>
+</html>

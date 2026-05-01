@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROFESIONAL - BLOG XIMENA</title>
+<style>
+    /* --- VARIABLES Y ESTILOS BASE --- */
+    :root {
+        --verde-claro: #9ac273;
+        --verde-oscuro: #5a6b32;
+        --rojo: #c44f4f;
+        --crema: #fdf5df;
+        --blanco: #ffffff;
+        --marron-texto: #5a4b38;
+        --marron-barras: #8c6b4a; /* Nuevo color para tus barras cafés */
+        --amarillo-cajas: #fcf4b6; /* Nuevo color para las cajas de logos */
+    }
+
+    body {
+        background-color: #e5e5e5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+        color: var(--marron-texto);
+    }
+
+    .browser-window {
+        background-color: var(--crema);
+        width: 100%;
+        max-width: 800px;
+        border-radius: 15px;
+        border: 3px solid var(--verde-oscuro);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        overflow: hidden;
+    }
+
+    /* --- CABECERA --- */
+    .header-top {
+        background-color: var(--verde-claro);
+        background-image: radial-gradient(var(--blanco) 20%, transparent 20%);
+        background-size: 15px 15px;
+        padding: 10px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 3px solid var(--verde-oscuro);
+    }
+
+    .window-title {
+        color: white;
+        font-weight: bold;
+        text-shadow: 1px 1px 0 var(--verde-oscuro);
+    }
+
+    .window-controls span {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background-color: var(--crema);
+        border: 2px solid var(--verde-oscuro);
+        border-radius: 5px;
+        margin-left: 5px;
+    }
+
+    .header-bottom {
+        background: repeating-linear-gradient(45deg, #d66767, #d66767 10px, var(--rojo) 10px, var(--rojo) 20px);
+        padding: 10px;
+        display: flex;
+        gap: 10px;
+        border-bottom: 2px dashed var(--rojo);
+    }
+
+    .url-bar {
+        background-color: var(--crema);
+        border: 2px solid var(--verde-oscuro);
+        border-radius: 20px;
+        padding: 5px 15px;
+        flex-grow: 1;
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+
+    /* --- PESTAÑAS ENLACES --- */
+    .tabs {
+        display: flex;
+        gap: 10px;
+        padding: 10px 20px 0;
+        background-color: #f3e8c9;
+        border-bottom: 2px dashed var(--verde-oscuro);
+    }
+
+    .tab {
+        background-color: var(--blanco);
+        border: 2px solid var(--verde-oscuro);
+        border-bottom: none;
+        padding: 5px 20px;
+        border-radius: 10px 10px 0 0;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    .tab:hover { background-color: #f9f9f9; }
+
+    .tab.active {
+        background-color: var(--crema);
+        cursor: default;
+    }
+
+    .tab-close { color: #aaa; font-size: 12px; cursor: pointer; }
+
+    /* --- CONTENIDO PRINCIPAL --- */
+    .main-content { 
+        padding: 20px; 
+        display: flex;
+        flex-direction: column;
+        gap: 20px; 
+    }
+
+    /* Estructuras comunes para títulos y cajas */
+    .name-badge {
+        background-color: var(--verde-claro);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+
+    .title-badge {
+        background-color: var(--verde-claro);
+        color: white;
+        padding: 2px 8px;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .text-block {
+        margin-bottom: 15px;
+        border-bottom: 1px dashed var(--verde-oscuro);
+        padding-bottom: 10px;
+        font-size: 14px;
+    }
+    .text-block:last-child { border-bottom: none; }
+
+    /* --- REJILLA SUPERIOR (Morado, Rojo, Azul) --- */
+    .prof-top-section {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr; /* Columna izquierda más ancha */
+        gap: 20px;
+    }
+
+    /* ZONA MORADA (Trayectoria) */
+    .timeline-box {
+        background-color: var(--blanco);
+        border: 2px solid var(--verde-oscuro);
+        border-radius: 15px;
+        padding: 15px;
+    }
+
+    .timeline-item {
+        margin-top: 15px;
+        padding-left: 15px;
+        border-left: 3px solid var(--verde-claro);
+    }
+
+    /* ZONAS ROJA Y AZUL (Contacto y Habilidades) */
+    .side-boxes {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .contact-box {
+        background-color: var(--rojo);
+        color: white;
+        padding: 15px;
+        border-radius: 15px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .contact-box a {
+        color: white;
+        text-decoration: none;
+        font-weight: normal;
+    }
+
+    .skills-box {
+        background-color: var(--blanco);
+        border: 2px solid var(--verde-oscuro);
+        border-radius: 15px;
+        padding: 15px;
+    }
+
+    .skills-box ul {
+        margin: 10px 0 0 0;
+        padding-left: 20px;
+        font-size: 14px;
+    }
+
+    /* --- REJILLA INFERIOR (Cajas de logos y Proyectos) --- */
+    .prof-bottom-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    /* ZONA CAFÉ Y AMARILLA (Logos Tecnologías) */
+    .tech-header {
+        background-color: var(--marron-barras);
+        color: white;
+        text-align: center;
+        padding: 5px;
+        border-radius: 8px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    /* Fila de 3 logos */
+    .tech-row-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    /* Fila de 2 logos (centrados) */
+    .tech-row-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 0 15%; /* Esto hace que los 2 de abajo se vean centrados */
+    }
+
+    .tech-icon {
+        background-color: var(--amarillo-cajas);
+        border: 2px solid #e0c848; /* Borde amarillo más oscurito */
+        border-radius: 10px;
+        aspect-ratio: 1 / 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        box-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+    }
+
+    .tech-icon img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    /* --- PIE DE PÁGINA --- */
+    .footer {
+        background-color: var(--rojo);
+        background-image: radial-gradient(var(--blanco) 20%, transparent 20%);
+        background-size: 15px 15px;
+        height: 30px;
+        border-top: 3px solid var(--verde-oscuro);
+    }
+</style>
+</head>
+<body>
+
+<div class="browser-window">
+    
+    <!-- Header del Navegador -->
+    <div class="header-top">
+        <div class="window-title"></div>
+        <div class="window-controls">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+    <div class="header-bottom">
+        <div style="font-weight: bold; font-size: 20px;">← → ↻</div>
+        <div class="url-bar">PROFESIONAL 🔍</div>
+    </div>
+
+    <!-- PESTAÑAS (Profesional es la activa) -->
+    <div class="tabs">
+        <a href="blog_ximena.html" class="tab">sobre mi... <span class="tab-close">X</span></a>
+        <a href="musica.html" class="tab">musica <span class="tab-close">X</span></a>
+        <a href="libros.html" class="tab">libros <span class="tab-close">X</span></a>
+        <a href="peliculas.html" class="tab">peliculas <span class="tab-close">X</span></a>
+        <a href="otros.html" class="tab">otros <span class="tab-close">X</span></a>
+        <a href="profesional.html" class="tab active">profesional <span class="tab-close">X</span></a>
+    </div>
+
+    <div class="main-content">
+        
+        <!-- SECCIÓN SUPERIOR -->
+        <div class="prof-top-section">
+            
+            <!-- ZONA MORADA: Trayectoria Escolar -->
+            <div class="timeline-box">
+                <div class="name-badge">TRAYECTORIA ESCOLAR 🎓</div>
+                
+                <div class="timeline-item">
+                    <strong>Universidad Nacional Autónoma de México</strong><br>
+                    Facultad de Ingeniería<br>
+                    <i>Ingeniería en Computación</i><br>
+                </div>
+            </div>
+
+            <!-- ZONAS ROJA Y AZUL: Contacto y Skills -->
+            <div class="side-boxes">
+                <div class="contact-box">
+                    Encuentrame aqui! 🍓<br><br>
+                    <a href="mailto:ximena0fernanda@gmail.com">ximena0fernanda@gmail.com</a>
+                </div>
+                
+                <div class="skills-box">
+                    <span class="title-badge">Habilidades Blandas</span>
+                    <ul>
+                        <li>Nivel de inglés: [B2]</li>
+                        <li>Trabajo en equipo</li>
+                        <li>Liderazgo y enseñanza</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SECCIÓN INFERIOR -->
+        <div class="prof-bottom-section">
+            
+            <!-- ZONA CAFÉ Y AMARILLA: Herramientas y Logos -->
+            <div class="tools-box">
+                <!-- Barra superior -->
+                <div class="tech-header">Lenguajes de Programación</div>
+                <!-- Fila de 3 (Reemplaza los src con las rutas a tus fotos) -->
+                <div class="tech-row-3">
+                    <div class="tech-icon"><img src="/PROYECTO4_PAGINA/profesional_img/java.jpg" alt="Java"></div>
+                    <div class="tech-icon"><img src="/PROYECTO4_PAGINA/profesional_img/python.jpg" alt="Python"></div>
+                    <div class="tech-icon"><img src="/PROYECTO4_PAGINA/profesional_img/c.jpg" alt="C++"></div>
+                </div>
+
+                <!-- Barra inferior -->
+                <div class="tech-header">Sistemas Operativos</div>
+                <!-- Fila de 2 -->
+                <div class="tech-row-2">
+                    <div class="tech-icon"><img src="/PROYECTO4_PAGINA/profesional_img/linux.jpg" alt="Linux"></div>
+                    <div class="tech-icon"><img src="/PROYECTO4_PAGINA/profesional_img/microsoft.jpg" alt="Windows"></div>
+                </div>
+            </div>
+
+            <!-- ZONA ROSA: Proyectos Destacados -->
+            <div class="projects-box">
+                <div class="name-badge" style="background-color: var(--rojo);">PROYECTOS DESTACADOS 💻</div>
+                
+                <div class="text-block">
+                    <span class="title-badge">Instructora de Java</span> Diseño e impartición de un curso de Programación Orientada a Objetos.
+                </div>
+                <div class="text-block">
+                    <span class="title-badge">XimOS</span> Desarrollo de interfaz de sistema operativo en Python, simulando gestión de memoria.
+                </div>
+                <div class="text-block">
+                    <span class="title-badge">Servidores LAMP y Samba</span> Implementación y configuración de servidores compartidos en máquinas virtuales con Ubuntu.
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Pie de página de lunares rojos -->
+    <div class="footer"></div>
+
+</div>
+
+</body>
+</html>
